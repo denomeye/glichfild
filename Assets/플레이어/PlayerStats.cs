@@ -68,6 +68,9 @@ public class PlayerStats : MonoBehaviour
 
     [Header("상태")]
     public bool isAttacking;
+    public bool isDead;
+
+    public event System.Action OnDeath;
 
     // 레벨 기준 기본값 (버프/아이템이 붙기 전 값)
     public float baseAttackPower => attackStat.Additive(level);
@@ -179,5 +182,35 @@ public class PlayerStats : MonoBehaviour
     {
         if (!useMana) return;
         currentMana = Mathf.Min(maxMana, currentMana + amount);
+    }
+
+    // 방어력/마법저항 적용 -> 쉴드 소모 -> 체력 감소 순서
+    public void TakeDamage(float damage, DamageType type)
+    {
+        if (isDead || damage <= 0f) return;
+
+        float finalDamage = DamageCalc.Reduce(damage, type, defense, magicResist);
+
+        ZhongliW zhongliW = GetComponent<ZhongliW>();
+        if (zhongliW != null) finalDamage *= 1f - zhongliW.GetDmgReduction();
+
+        ShieldController shield = GetComponent<ShieldController>();
+        if (shield != null) finalDamage = shield.AbsorbDamage(finalDamage);
+
+        currentHp = Mathf.Max(0f, currentHp - finalDamage);
+        Debug.Log($"피해({type}): {damage} -> {finalDamage:0.#} / 체력 {currentHp:0}/{maxHp:0}");
+
+        if (currentHp <= 0f)
+        {
+            isDead = true;
+            OnDeath?.Invoke();
+        }
+    }
+
+    public void Revive()
+    {
+        isDead = false;
+        currentHp = maxHp;
+        currentMana = maxMana;
     }
 }

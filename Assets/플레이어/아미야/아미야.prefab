@@ -57,6 +57,7 @@ GameObject:
   - component: {fileID: -6293443542487243536}
   - component: {fileID: -3834629099025558350}
   - component: {fileID: -3764885127391703801}
+  - component: {fileID: 6372414316356000264}
   m_Layer: 0
   m_Name: "\uC544\uBBF8\uC57C"
   m_TagString: Untagged
@@ -265,6 +266,7 @@ MonoBehaviour:
   magicResist: 0
   spellPower: 0
   isAttacking: 0
+  isDead: 0
 --- !u!114 &2006589648021865349
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -435,3 +437,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   debugEnabled: 1
+--- !u!114 &6372414316356000264
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8596158473783501217}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3d2c47a48d5dd84c9889252c28f9008, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  baseRespawnTime: 8
+  respawnTimePerLevel: 1.5

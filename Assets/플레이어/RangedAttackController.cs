@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class RangedAttackController : MonoBehaviour
 {
-    [Header("ÅºÈ¯ ¼³Á¤")]
+    [Header("íƒ„í™˜ ì„¤ì •")]
     public int maxAmmo = 12;
     public float reloadTime = 1.0f;
     public float attackCooldown = 0.5f;
@@ -14,12 +14,15 @@ public class RangedAttackController : MonoBehaviour
     protected bool isReloading = false;
     protected float lastAttackTime;
 
+    private PlayerStats ownerStats;
+
     public bool IsReloading => isReloading;
     public int CurrentAmmo => currentAmmo;
 
     protected virtual void Start()
     {
         currentAmmo = maxAmmo;
+        ownerStats = GetComponent<PlayerStats>();
     }
 
     public virtual bool TryFire(GameObject target)
@@ -48,7 +51,11 @@ public class RangedAttackController : MonoBehaviour
         proj.transform.forward = dir;
 
         Bullet bullet = proj.GetComponent<Bullet>();
-        if (bullet != null) bullet.SetTarget(target);
+        if (bullet != null)
+        {
+            bullet.SetTarget(target);
+            if (ownerStats != null) bullet.SetDamage(ownerStats.attackPower);
+        }
 
         if (currentAmmo <= 0)
             StartCoroutine(ReloadRoutine());
@@ -57,10 +64,10 @@ public class RangedAttackController : MonoBehaviour
     protected System.Collections.IEnumerator ReloadRoutine()
     {
         isReloading = true;
-        Debug.Log("ÀçÀåÀü ½ÃÀÛ");
+        Debug.Log("ìž¬ìž¥ì „ ì‹œìž‘");
         yield return new WaitForSeconds(reloadTime);
         currentAmmo = maxAmmo;
         isReloading = false;
-        Debug.Log("ÀçÀåÀü ¿Ï·á");
+        Debug.Log("ìž¬ìž¥ì „ ì™„ë£Œ");
     }
 }

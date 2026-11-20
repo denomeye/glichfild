@@ -6,7 +6,7 @@ public class KakaruW : SkillBase
 {
     [Header("스킬 수치")]
     public int skillLevel = 1;
-    public float dashDistance = 4f;
+    public float dashDistance = 5f;
     public float dashSpeed = 20f;
     public LayerMask enemyLayer;
 
@@ -70,14 +70,13 @@ public class KakaruW : SkillBase
                     {
                         int idx = Mathf.Clamp(skillLevel - 1, 0, 2);
                         float attackPower = stats != null ? stats.attackPower : 64f;
-                        float totalDamage = damages[idx] + attackPower * 0.8f;
+                        float totalDamage = damages[idx] + attackPower * 0.7f;
 
-                        // R 활성화 시 계수 보너스 적용
+                        // R 활성화 시 방어 관통 적용
                         KakaruR r = GetComponent<KakaruR>();
-                        if (r != null && r.IsActive)
-                            totalDamage *= (1f + r.DamageBonus);
+                        float penetration = (r != null && r.IsActive) ? r.DamageBonus : 0f;
 
-                        eh.TakeDamage((int)totalDamage);
+                        eh.TakeDamage(totalDamage, DamageType.Physical, penetration);
 
                         EnemyStatus status = hit.GetComponent<EnemyStatus>();
                         if (status != null)

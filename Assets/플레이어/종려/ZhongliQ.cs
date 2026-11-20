@@ -61,7 +61,7 @@ public class ZhongliQ : SkillBase
                 EnemyHealth eh = hit.GetComponent<EnemyHealth>();
                 if (eh != null)
                 {
-                    eh.TakeDamage((int)totalDmg);
+                    eh.TakeDamage(totalDmg, DamageType.Magic);
                     Debug.Log($"암력 투창 적중! 데미지: {totalDmg}");
                 }
 

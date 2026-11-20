@@ -3,21 +3,30 @@ using UnityEngine;
 public class EnemyHealth : MonoBehaviour
 {
     public float maxHp = 100f;
-    public float currentHp;          // Ãß°¡
+    public float currentHp;
+    public float defense;
+    public float magicResist;
 
     void Start()
     {
         currentHp = maxHp;
     }
 
+    // ê¸°ì¡´ ìŠ¤í‚¬ í˜¸ì¶œìš©: ì´ë¯¸ ê³„ì‚°ëœ ê°’ì´ë¼ ê°ì†Œ ì—†ì´ ê·¸ëŒ€ë¡œ ì ìš©
     public void TakeDamage(int damage)
     {
-        currentHp -= damage;
-        Debug.Log($"Àû ÇÇÇØ: {damage} / ³²Àº Ã¼·Â: {currentHp}");
+        TakeDamage((float)damage, DamageType.True);
+    }
+
+    public void TakeDamage(float damage, DamageType type, float penetration = 0f)
+    {
+        float finalDamage = DamageCalc.Reduce(damage, type, defense, magicResist, penetration);
+        currentHp -= finalDamage;
+        Debug.Log($"ì  í”¼í•´({type}): {damage} -> {finalDamage:0.#} / ë‚¨ì€ ì²´ë ¥: {currentHp:0.#}");
 
         if (currentHp <= 0)
         {
-            Debug.Log("Àû »ç¸Á");
+            Debug.Log("ì  ì‚¬ë§");
             Destroy(gameObject);
         }
     }

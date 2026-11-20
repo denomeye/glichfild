@@ -379,6 +379,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxHp: 100
   currentHp: 0
+  defense: 50
+  magicResist: 50
 --- !u!1 &378692254
 GameObject:
   m_ObjectHideFlags: 0

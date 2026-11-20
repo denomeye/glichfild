@@ -32,10 +32,9 @@ public class KakaruQ : SkillBase
         float attackPower = stats != null ? stats.attackPower : 64f;
         float totalDamage = damage[idx] + attackPower * 0.6f;
 
-        // R 활성화 시 계수 보너스 적용
+        // R 활성화 시 방어 관통 적용
         KakaruR r = GetComponent<KakaruR>();
-        if (r != null && r.IsActive)
-            totalDamage *= (1f + r.DamageBonus);
+        float penetration = (r != null && r.IsActive) ? r.DamageBonus : 0f;
 
         Collider[] hits = Physics.OverlapSphere(
             transform.position, range, enemyLayer);
@@ -45,7 +44,7 @@ public class KakaruQ : SkillBase
             EnemyHealth eh = hit.GetComponent<EnemyHealth>();
             if (eh != null)
             {
-                eh.TakeDamage((int)totalDamage);
+                eh.TakeDamage(totalDamage, DamageType.Physical, penetration);
                 Debug.Log($"척살 명령 적중! 데미지: {totalDamage}");
             }
         }

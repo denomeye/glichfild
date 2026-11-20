@@ -7,6 +7,7 @@ public class PlayerAttack : MonoBehaviour
     public float attackCooldown = 0.5f;
 
     private float lastAttackTime;
+    private PlayerStats stats;
     private KakaruPassive kakaruPassive;
     private JinchuuPassive jinchuuPassive;
     private JinchuuE jinchuuE;
@@ -15,6 +16,7 @@ public class PlayerAttack : MonoBehaviour
 
     void Start()
     {
+        stats = GetComponent<PlayerStats>();
         kakaruPassive = GetComponent<KakaruPassive>();
         jinchuuPassive = GetComponent<JinchuuPassive>();
         jinchuuE = GetComponent<JinchuuE>();
@@ -35,7 +37,11 @@ public class PlayerAttack : MonoBehaviour
         atk.transform.forward = dir;
 
         Bullet bullet = atk.GetComponent<Bullet>();
-        if (bullet != null) bullet.SetTarget(target);
+        if (bullet != null)
+        {
+            bullet.SetTarget(target);
+            if (stats != null) bullet.SetDamage(stats.attackPower);
+        }
 
         if (kakaruPassive != null) kakaruPassive.OnAttackHit(target);
         if (jinchuuPassive != null) jinchuuPassive.OnHit();

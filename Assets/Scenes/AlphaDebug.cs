@@ -35,6 +35,9 @@ public class AlphaDebug : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.F4)) ResetCooldowns();
         if (Input.GetKeyDown(KeyCode.F5)) noCooldown = !noCooldown;
         if (Input.GetKeyDown(KeyCode.F6)) exp.xpPaused = !exp.xpPaused;
+        if (Input.GetKeyDown(KeyCode.F7)) stats.TakeDamage(100f, DamageType.Physical);
+        if (Input.GetKeyDown(KeyCode.F8)) stats.TakeDamage(100f, DamageType.Magic);
+        if (Input.GetKeyDown(KeyCode.Delete)) stats.TakeDamage(99999f, DamageType.True);
         if (Input.GetKeyDown(KeyCode.F9)) showHelp = !showHelp;
 
         if (noCooldown) ResetCooldowns();
@@ -53,10 +56,11 @@ public class AlphaDebug : MonoBehaviour
         float need = stats.level < PlayerStats.MaxLevel && stats.level - 1 < exp.xpToNextLevel.Length
             ? exp.xpToNextLevel[stats.level - 1] : 0f;
 
-        GUI.Label(new Rect(10, 10, 480, 100),
-            $"Lv {stats.level}  XP {exp.currentXp:0}/{need:0}  SP {exp.skillPoints}\n" +
+        GUI.Label(new Rect(10, 10, 480, 120),
+            $"Lv {stats.level}  HP {stats.currentHp:0}/{stats.maxHp:0}  XP {exp.currentXp:0}/{need:0}  SP {exp.skillPoints}\n" +
             "F2 레벨업 / F3 체력,마나 회복 / F4 쿨타임 초기화\n" +
             $"F5 쿨타임 무제한 [{(noCooldown ? "ON" : "OFF")}] / F6 경험치 정지 [{(exp.xpPaused ? "ON" : "OFF")}]\n" +
+            "F7 물리100 피해 / F8 마법100 피해 / Delete 즉사\n" +
             "F9 이 창 숨기기 / Ctrl+Q,W,E,R 스킬 습득");
     }
 }

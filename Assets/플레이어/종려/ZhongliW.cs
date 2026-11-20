@@ -67,7 +67,7 @@ public class ZhongliW : SkillBase
             EnemyHealth eh = hit.GetComponent<EnemyHealth>();
             if (eh != null)
             {
-                eh.TakeDamage((int)totalDamage);
+                eh.TakeDamage(totalDamage, DamageType.Magic);
                 Debug.Log($"옥홀 방패 폭발 적중! 데미지: {totalDamage}");
             }
 

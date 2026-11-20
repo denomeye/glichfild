@@ -4,34 +4,40 @@ using static UnityEngine.GraphicsBuffer;
 public class Bullet : MonoBehaviour
 {
     public float speed = 20f;
+    public float damage = 30f; // ë°œì‚¬í•œ ìª½ì´ SetDamageë¡œ ë®ì–´ì”€ (ì•ˆ ì“°ë©´ ê¸°ë³¸ê°’)
 
     private GameObject target;
 
-    // Å¸°Ù ÁöÁ¤ ÇÔ¼ö Ãß°¡
+    // íƒ€ê²Ÿ ì§€ì • í•¨ìˆ˜ ì¶”ê°€
     public void SetTarget(GameObject t)
     {
         target = t;
+    }
+
+    public void SetDamage(float amount)
+    {
+        damage = amount;
     }
 
     void Update()
     {
         if (target != null)
         {
-            // Å¸°Ù ¹æÇâÀ¸·Î ÀÌµ¿
+            // íƒ€ê²Ÿ ë°©í–¥ìœ¼ë¡œ ì´ë™
             Vector3 dir = (target.transform.position - transform.position).normalized;
             transform.position += dir * speed * Time.deltaTime;
 
-            // ±ÙÁ¢ÇÏ¸é ÀûÁß
+            // ê·¼ì ‘í•˜ë©´ ì ì¤‘
             if (Vector3.Distance(transform.position, target.transform.position) < 1.2f)
             {
                 EnemyHealth eh = target.GetComponent<EnemyHealth>();
-                if (eh != null) eh.TakeDamage(30);
+                if (eh != null) eh.TakeDamage(damage, DamageType.Physical);
                 Destroy(gameObject);
             }
         }
         else
         {
-            // Å¸°Ù ¾øÀ¸¸é ±âÁ¸Ã³·³ Á÷Áø
+            // íƒ€ê²Ÿ ì—†ìœ¼ë©´ ê¸°ì¡´ì²˜ëŸ¼ ì§ì§„
             transform.position += transform.forward * speed * Time.deltaTime;
         }
     }
