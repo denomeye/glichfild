@@ -75,7 +75,7 @@ public class JinchuuR : SkillBase
 
             if (eh != null)
             {
-                eh.TakeDamage((int)baseDmg);
+                eh.TakeDamage(baseDmg, DamageType.Physical);
                 Debug.Log($"예풍상 {i + 1}타! 데미지: {baseDmg}");
 
                 // 환영 공격도 평타 판정 (패시브 스택 적립)

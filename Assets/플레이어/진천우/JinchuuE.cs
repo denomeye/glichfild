@@ -56,7 +56,7 @@ public class JinchuuE : SkillBase
         EnemyHealth eh = target.GetComponent<EnemyHealth>();
         if (eh != null)
         {
-            eh.TakeDamage((int)totalDamage);
+            eh.TakeDamage(totalDamage, DamageType.Physical);
             Debug.Log($"귀궁우 적중! 데미지: {totalDamage}");
         }
 

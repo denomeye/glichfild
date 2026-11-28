@@ -41,7 +41,7 @@ public class CenterureichiE : SkillBase
             EnemyHealth eh = hit.GetComponent<EnemyHealth>();
             if (eh != null)
             {
-                eh.TakeDamage((int)totalDamage);
+                eh.TakeDamage(totalDamage, DamageType.Physical);
                 Debug.Log($"아크 기아스 적중! 데미지: {totalDamage}");
             }
 

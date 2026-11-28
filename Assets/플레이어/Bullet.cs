@@ -7,6 +7,7 @@ public class Bullet : MonoBehaviour
     public float damage = 30f; // 발사한 쪽이 SetDamage로 덮어씀 (안 쓰면 기본값)
 
     private GameObject target;
+    private DamageType damageType = DamageType.Physical;
 
     // 타겟 지정 함수 추가
     public void SetTarget(GameObject t)
@@ -14,9 +15,10 @@ public class Bullet : MonoBehaviour
         target = t;
     }
 
-    public void SetDamage(float amount)
+    public void SetDamage(float amount, DamageType type = DamageType.Physical)
     {
         damage = amount;
+        damageType = type;
     }
 
     void Update()
@@ -31,7 +33,7 @@ public class Bullet : MonoBehaviour
             if (Vector3.Distance(transform.position, target.transform.position) < 1.2f)
             {
                 EnemyHealth eh = target.GetComponent<EnemyHealth>();
-                if (eh != null) eh.TakeDamage(damage, DamageType.Physical);
+                if (eh != null) eh.TakeDamage(damage, damageType);
                 Destroy(gameObject);
             }
         }

@@ -39,6 +39,17 @@ public class RangedAttackController : MonoBehaviour
         return true;
     }
 
+    // 스킬 등 평타 외 탄환 소모용. 재장전 중이거나 탄환이 모자라면 false
+    public bool TryConsumeAmmo(int count)
+    {
+        if (isReloading || currentAmmo < count) return false;
+
+        currentAmmo -= count;
+        if (currentAmmo <= 0)
+            StartCoroutine(ReloadRoutine());
+        return true;
+    }
+
     protected virtual void Fire(GameObject target)
     {
         lastAttackTime = Time.time;

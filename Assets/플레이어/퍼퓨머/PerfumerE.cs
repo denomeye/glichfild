@@ -52,7 +52,7 @@ public class PerfumerE : SkillBase
             EnemyHealth eh = hit.GetComponent<EnemyHealth>();
             if (eh != null)
             {
-                eh.TakeDamage((int)totalDamage);
+                eh.TakeDamage(totalDamage, DamageType.Magic);
                 Debug.Log($"포자 확산 적중! 데미지: {totalDamage}");
             }
 

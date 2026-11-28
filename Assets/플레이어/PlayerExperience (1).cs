@@ -9,8 +9,8 @@ public class PlayerExperience : MonoBehaviour
     public float currentXp;
     public bool xpPaused;
 
-    [Header("스킬 포인트")]
-    public int skillPoints = 2;
+    // 시작 포인트 1. 프로퍼티라 프리팹에 저장된 값에 영향받지 않음
+    public int skillPoints { get; private set; } = 1;
 
     private PlayerStats stats;
     private SkillBase[] skills; // Q, W, E, R
@@ -18,6 +18,10 @@ public class PlayerExperience : MonoBehaviour
     void Awake()
     {
         stats = GetComponent<PlayerStats>();
+
+        // 플레이어는 기본 Blue 팀 (이미 TeamMember가 있으면 그 값을 따름)
+        if (GetComponent<TeamMember>() == null)
+            gameObject.AddComponent<TeamMember>();
 
         SkillController sc = GetComponent<SkillController>();
         skills = new SkillBase[] { sc.skillQ, sc.skillW, sc.skillE, sc.skillR };
@@ -57,7 +61,8 @@ public class PlayerExperience : MonoBehaviour
         if (stats.level >= PlayerStats.MaxLevel) return;
 
         stats.SetLevel(stats.level + 1);
-        skillPoints++;
+        // 만렙 보너스 +1: 총 11포인트 = Q/W/E 3단계 x 3 + R 2단계
+        skillPoints += stats.level == PlayerStats.MaxLevel ? 2 : 1;
     }
 
     // slot: 0=Q, 1=W, 2=E, 3=R

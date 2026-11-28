@@ -36,6 +36,14 @@ public class CenterureichiQ : SkillBase
             enemyLayer);
         if (hits.Length == 0) return;
 
+        // 탄환 2발 소모. 모자라면 사용 취소하고 쿨타임 복구
+        if (attack != null && !attack.TryConsumeAmmo(2))
+        {
+            Debug.Log("열성적인 접대: 탄환 부족");
+            lastUsedTime = -999f;
+            return;
+        }
+
         // 가장 가까운 적 선택
         GameObject target = hits[0].gameObject;
 
@@ -49,7 +57,7 @@ public class CenterureichiQ : SkillBase
             EnemyHealth eh = target.GetComponent<EnemyHealth>();
             if (eh != null)
             {
-                eh.TakeDamage((int)dmgPerShot);
+                eh.TakeDamage(dmgPerShot, DamageType.Physical);
                 // 기본 공격 적중 취급 - 접대 스택 적립
                 if (attack != null) attack.OnHitLogic(target);
                 Debug.Log($"열성적인 접대 {i + 1}타! 데미지: {dmgPerShot}");

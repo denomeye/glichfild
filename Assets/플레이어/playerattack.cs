@@ -8,6 +8,7 @@ public class PlayerAttack : MonoBehaviour
 
     private float lastAttackTime;
     private PlayerStats stats;
+    private AmiyaQ amiyaQ;
     private KakaruPassive kakaruPassive;
     private JinchuuPassive jinchuuPassive;
     private JinchuuE jinchuuE;
@@ -17,6 +18,7 @@ public class PlayerAttack : MonoBehaviour
     void Start()
     {
         stats = GetComponent<PlayerStats>();
+        amiyaQ = GetComponent<AmiyaQ>();
         kakaruPassive = GetComponent<KakaruPassive>();
         jinchuuPassive = GetComponent<JinchuuPassive>();
         jinchuuE = GetComponent<JinchuuE>();
@@ -40,7 +42,13 @@ public class PlayerAttack : MonoBehaviour
         if (bullet != null)
         {
             bullet.SetTarget(target);
-            if (stats != null) bullet.SetDamage(stats.attackPower);
+            if (stats != null)
+            {
+                // 아미야 Q 중에는 평타가 마법 피해로 전환
+                bool magic = amiyaQ != null && amiyaQ.IsActive;
+                bullet.SetDamage(stats.attackPower,
+                    magic ? DamageType.Magic : DamageType.Physical);
+            }
         }
 
         if (kakaruPassive != null) kakaruPassive.OnAttackHit(target);

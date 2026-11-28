@@ -10,6 +10,7 @@ public class AlphaDebug : MonoBehaviour
     private SkillBase[] skills; // Q, W, E, R
     private bool noCooldown;
     private bool showHelp = true;
+    private TeamMember teamMember;
 
     void Awake()
     {
@@ -23,6 +24,8 @@ public class AlphaDebug : MonoBehaviour
     void Update()
     {
         if (!debugEnabled) return;
+
+        if (teamMember == null) teamMember = GetComponent<TeamMember>();
 
         if (Input.GetKeyDown(KeyCode.F2)) exp.LevelUp();
 
@@ -39,6 +42,8 @@ public class AlphaDebug : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.F8)) stats.TakeDamage(100f, DamageType.Magic);
         if (Input.GetKeyDown(KeyCode.Delete)) stats.TakeDamage(99999f, DamageType.True);
         if (Input.GetKeyDown(KeyCode.F9)) showHelp = !showHelp;
+        if (Input.GetKeyDown(KeyCode.F10) && teamMember != null)
+            teamMember.team = teamMember.team == Team.Blue ? Team.Red : Team.Blue;
 
         if (noCooldown) ResetCooldowns();
     }
@@ -56,11 +61,12 @@ public class AlphaDebug : MonoBehaviour
         float need = stats.level < PlayerStats.MaxLevel && stats.level - 1 < exp.xpToNextLevel.Length
             ? exp.xpToNextLevel[stats.level - 1] : 0f;
 
-        GUI.Label(new Rect(10, 10, 480, 120),
-            $"Lv {stats.level}  HP {stats.currentHp:0}/{stats.maxHp:0}  XP {exp.currentXp:0}/{need:0}  SP {exp.skillPoints}\n" +
+        GUI.Label(new Rect(10, 10, 480, 140),
+            $"Lv {stats.level}  HP {stats.currentHp:0}/{stats.maxHp:0}  XP {exp.currentXp:0}/{need:0}  SP {exp.skillPoints}  Team {(teamMember != null ? teamMember.team.ToString() : "-")}\n" +
             "F2 레벨업 / F3 체력,마나 회복 / F4 쿨타임 초기화\n" +
             $"F5 쿨타임 무제한 [{(noCooldown ? "ON" : "OFF")}] / F6 경험치 정지 [{(exp.xpPaused ? "ON" : "OFF")}]\n" +
             "F7 물리100 피해 / F8 마법100 피해 / Delete 즉사\n" +
-            "F9 이 창 숨기기 / Ctrl+Q,W,E,R 스킬 습득");
+            "F9 이 창 숨기기 / F10 팀 전환(Blue/Red)\n" +
+            "Ctrl+Q,W,E,R 스킬 습득");
     }
 }

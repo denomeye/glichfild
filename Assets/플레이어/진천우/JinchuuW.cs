@@ -77,7 +77,7 @@ public class JinchuuW : SkillBase
                             ? stats.attackPower : 58f;
                         float totalDamage = damages[idx] + atkPower * 0.7f;
 
-                        eh.TakeDamage((int)totalDamage);
+                        eh.TakeDamage(totalDamage, DamageType.Physical);
 
                         // 명중 시 패시브 스택 적립
                         if (passive != null) passive.OnHit();

@@ -50,7 +50,7 @@ public class CenterureichiW : SkillBase
         EnemyHealth eh = target.GetComponent<EnemyHealth>();
         if (eh != null)
         {
-            eh.TakeDamage((int)totalDamage);
+            eh.TakeDamage(totalDamage, DamageType.Physical);
             Debug.Log($"주케로 스페셜 적중! 데미지: {totalDamage}");
         }
 

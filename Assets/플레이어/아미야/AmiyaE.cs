@@ -8,13 +8,14 @@ public class AmiyaE : SkillBase
 
     private float[] cooldowns = { 10f, 9f, 8f };
     private float[] manaCosts = { 80f, 90f, 100f };
+    private float baseDamage = 55f; // ë°œë‹¹ ê¸°ë³¸ í”¼í•´ (ì£¼ë¬¸ë ¥ ê³„ìˆ˜ ì´ì „)
     private float apRatio = 0.25f;
     private int totalShots = 10;
     private float shotInterval = 0.1f;
     private float range = 8f;
     private float width = 0.4f;
 
-    // ´ÙÁß Å¸°Ù Fall-off: Ãß°¡ ´ë»ó¸¶´Ù ÇÇÇØ 20% °¨¼Ò
+    // ë‹¤ì¤‘ íƒ€ê²Ÿ Fall-off: ì¶”ê°€ ëŒ€ìƒë§ˆë‹¤ í”¼í•´ 20% ê°ì†Œ
     private float falloffRatio = 0.8f;
 
     private PlayerStats stats;
@@ -40,12 +41,12 @@ public class AmiyaE : SkillBase
     IEnumerator BurstRoutine()
     {
         float spellPower = stats != null ? stats.spellPower : 55f;
-        float baseDmg = spellPower * apRatio;
+        float baseDmg = baseDamage + spellPower * apRatio;
         int hitCount = 0;
 
         for (int i = 0; i < totalShots; i++)
         {
-            // ÀÏÁ÷¼± Ä¸½¶ °¨Áö
+            // ì¼ì§ì„  ìº¡ìŠ ê°ì§€
             RaycastHit[] hits = Physics.CapsuleCastAll(
                 transform.position,
                 transform.position + transform.forward * range,
@@ -59,12 +60,12 @@ public class AmiyaE : SkillBase
 
             foreach (RaycastHit hit in hits)
             {
-                // Fall-off Àû¿ë
+                // Fall-off ì ìš©
                 float finalDmg = dmg * Mathf.Pow(falloffRatio, hitIdx);
                 EnemyHealth eh = hit.collider.GetComponent<EnemyHealth>();
                 if (eh != null)
                 {
-                    eh.TakeDamage((int)finalDmg);
+                    eh.TakeDamage(finalDmg, DamageType.Magic);
                     hitCount++;
                     hitIdx++;
                 }
@@ -73,12 +74,12 @@ public class AmiyaE : SkillBase
             yield return new WaitForSeconds(shotInterval);
         }
 
-        // 5¹ß ÀÌ»ó ¸íÁß ½Ã ÄğÅ¸ÀÓ 20% ¹İÈ¯
+        // 5ë°œ ì´ìƒ ëª…ì¤‘ ì‹œ ì¿¨íƒ€ì„ 20% ë°˜í™˜
         if (hitCount >= 5)
         {
             float refund = cooldown * 0.2f;
             lastUsedTime -= refund;
-            Debug.Log($"½ºÇÇ¸´ ¹ö½ºÆ® 5¹ß ÀÌ»ó ÀûÁß! ÄğÅ¸ÀÓ {refund}ÃÊ ¹İÈ¯");
+            Debug.Log($"ìŠ¤í”¼ë¦¿ ë²„ìŠ¤íŠ¸ 5ë°œ ì´ìƒ ì ì¤‘! ì¿¨íƒ€ì„ {refund}ì´ˆ ë°˜í™˜");
         }
     }
 }
