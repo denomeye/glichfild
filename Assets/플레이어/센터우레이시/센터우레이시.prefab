@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 4608164173709075653}
   - component: {fileID: 8878491411156584760}
   - component: {fileID: 5433606666544341917}
-  - component: {fileID: 5084203332704282526}
   - component: {fileID: 6931854933599223749}
   - component: {fileID: 6105215932384040533}
   - component: {fileID: 6458450575460867122}
@@ -23,9 +22,10 @@ GameObject:
   - component: {fileID: 1304585484545570982}
   - component: {fileID: 7225605971420465613}
   - component: {fileID: -3500888488868968938}
-  - component: {fileID: 8522546228305854246}
   - component: {fileID: 1225821806864689706}
   - component: {fileID: -8751916736068176542}
+  - component: {fileID: 8236964924103566936}
+  - component: {fileID: -8326528869822698326}
   m_Layer: 0
   m_Name: "\uC13C\uD130\uC6B0\uB808\uC774\uC2DC"
   m_TagString: Untagged
@@ -147,24 +147,6 @@ NavMeshAgent:
   m_BaseOffset: 1
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
---- !u!114 &5084203332704282526
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1926271048350347000}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9a087c2054f5343419949381c986c3d9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  maxAmmo: 12
-  reloadTime: 1
-  attackCooldown: 0.5
-  attackRange: 4
-  projectilePrefab: {fileID: 5690973056153691921, guid: 285412ce873699c43b599bd366b87af9, type: 3}
-  firePoint: {fileID: 813587589402419668}
 --- !u!114 &6931854933599223749
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -363,32 +345,6 @@ MonoBehaviour:
   spellPower: 0
   isAttacking: 0
   isDead: 0
---- !u!114 &8522546228305854246
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1926271048350347000}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 603d3c9029f82e141b279a32a05e707e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  xpPerSecond: 1
-  xpToNextLevel:
-  - 60
-  - 90
-  - 120
-  - 150
-  - 180
-  - 210
-  - 240
-  - 270
-  - 300
-  currentXp: 0
-  xpPaused: 0
-  skillPoints: 2
 --- !u!114 &1225821806864689706
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -416,6 +372,46 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   baseRespawnTime: 8
   respawnTimePerLevel: 1.5
+--- !u!114 &8236964924103566936
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1926271048350347000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b7dbc880218c674e97e42c087eea96b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  xpPerSecond: 1
+  xpToNextLevel:
+  - 60
+  - 90
+  - 120
+  - 150
+  - 180
+  - 210
+  - 240
+  - 270
+  - 300
+  currentXp: 0
+  xpPaused: 0
+--- !u!114 &-8326528869822698326
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1926271048350347000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76d6890ae25c3a24386871df4187281b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  attackPrefab: {fileID: 5690973056153691921, guid: 285412ce873699c43b599bd366b87af9, type: 3}
+  attackPoint: {fileID: 0}
+  attackCooldown: 0.5
 --- !u!1 &2251541762723560095
 GameObject:
   m_ObjectHideFlags: 0

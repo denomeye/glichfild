@@ -32,6 +32,13 @@ public class PlayerAttack : MonoBehaviour
         lastAttackTime = Time.time;
         if (target == null) return;
 
+        if (attackPoint == null || attackPrefab == null)
+        {
+            Debug.LogError($"{name}: Attack Point 또는 Attack Prefab이 비어 있어 평타를 쏠 수 없음");
+            return;
+        }
+        Debug.Log($"평타 발사: {target.name}");
+
         GameObject atk = Instantiate(
             attackPrefab, attackPoint.position, Quaternion.identity);
         Vector3 dir = (target.transform.position

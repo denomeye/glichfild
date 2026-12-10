@@ -34,6 +34,7 @@ public class Bullet : MonoBehaviour
             {
                 EnemyHealth eh = target.GetComponent<EnemyHealth>();
                 if (eh != null) eh.TakeDamage(damage, damageType);
+                else Debug.LogWarning($"평타 적중했지만 {target.name}에 EnemyHealth가 없음");
                 Destroy(gameObject);
             }
         }

@@ -23,9 +23,9 @@ GameObject:
   - component: {fileID: 5721094404601952543}
   - component: {fileID: -1576829219094796708}
   - component: {fileID: 812924064526189013}
-  - component: {fileID: 748770262053673959}
   - component: {fileID: -8157412814457981293}
   - component: {fileID: 2592948296629315653}
+  - component: {fileID: 993215988664057680}
   m_Layer: 6
   m_Name: "\uC885\uB824"
   m_TagString: Untagged
@@ -358,32 +358,6 @@ MonoBehaviour:
   attackPrefab: {fileID: 5690973056153691921, guid: 285412ce873699c43b599bd366b87af9, type: 3}
   attackPoint: {fileID: 1823873178429837890}
   attackCooldown: 0.5
---- !u!114 &748770262053673959
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 348716045918437774}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 603d3c9029f82e141b279a32a05e707e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  xpPerSecond: 1
-  xpToNextLevel:
-  - 60
-  - 90
-  - 120
-  - 150
-  - 180
-  - 210
-  - 240
-  - 270
-  - 300
-  currentXp: 0
-  xpPaused: 0
-  skillPoints: 1
 --- !u!114 &-8157412814457981293
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -411,6 +385,31 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   baseRespawnTime: 8
   respawnTimePerLevel: 1.5
+--- !u!114 &993215988664057680
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 348716045918437774}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b7dbc880218c674e97e42c087eea96b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  xpPerSecond: 1
+  xpToNextLevel:
+  - 60
+  - 90
+  - 120
+  - 150
+  - 180
+  - 210
+  - 240
+  - 270
+  - 300
+  currentXp: 0
+  xpPaused: 0
 --- !u!1 &691159909990321275
 GameObject:
   m_ObjectHideFlags: 0
