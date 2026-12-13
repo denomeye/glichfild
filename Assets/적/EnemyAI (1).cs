@@ -19,17 +19,25 @@ public class EnemyAI : MonoBehaviour
     private float lastAttackTime = -999f;
     private float nextSearchTime;
     private float nextRepathTime;
+    private float nextZoneSearchTime;
+    private CaptureZone objective;
     private bool warned;
 
     void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
-        agent.speed = moveSpeed;
         agent.stoppingDistance = attackRange * 0.8f;
 
         TeamMember member = GetComponent<TeamMember>();
         if (member == null) member = gameObject.AddComponent<TeamMember>();
         member.team = team;
+    }
+
+    // 부활로 다시 활성화될 때도 둔화에 걸린 속도를 원래대로 복구
+    void OnEnable()
+    {
+        agent.speed = moveSpeed;
+        target = null;
     }
 
     void Update()
@@ -53,11 +61,14 @@ public class EnemyAI : MonoBehaviour
             FindTarget();
         }
 
+        // 탐지 범위 안에 상대가 없으면 점령 목표로 이동
         if (target == null)
         {
-            if (agent.hasPath) agent.ResetPath();
+            GoToObjective();
             return;
         }
+
+        agent.stoppingDistance = attackRange * 0.8f;
 
         if (FlatDistance(target.transform.position) > attackRange)
         {
@@ -81,6 +92,48 @@ public class EnemyAI : MonoBehaviour
             lastAttackTime = Time.time;
             target.TakeDamage(attackDamage, DamageType.Physical);
         }
+    }
+
+    // 점령 가능한(상대 팀 소유, 재점령 대기 아님) 가장 가까운 구역으로 이동해 구역 안에 머무름
+    void GoToObjective()
+    {
+        if (Time.time >= nextZoneSearchTime)
+        {
+            nextZoneSearchTime = Time.time + 1f;
+            objective = FindObjective();
+        }
+
+        if (objective == null || objective.Contains(transform.position))
+        {
+            if (agent.hasPath) agent.ResetPath();
+            return;
+        }
+
+        if (Time.time < nextRepathTime) return;
+        nextRepathTime = Time.time + 0.5f;
+
+        agent.stoppingDistance = 0.3f;
+        if (NavMesh.SamplePosition(objective.transform.position, out NavMeshHit hit, 10f, NavMesh.AllAreas))
+            agent.SetDestination(hit.position);
+    }
+
+    CaptureZone FindObjective()
+    {
+        CaptureZone best = null;
+        float bestDist = float.MaxValue;
+
+        foreach (CaptureZone z in FindObjectsByType<CaptureZone>(FindObjectsSortMode.None))
+        {
+            if (z.ownerTeam == team || z.IsLocked) continue;
+
+            float d = FlatDistance(z.transform.position);
+            if (d < bestDist)
+            {
+                bestDist = d;
+                best = z;
+            }
+        }
+        return best;
     }
 
     // 탐지 범위 안에서 가장 가까운 살아 있는 상대 팀 플레이어

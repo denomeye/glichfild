@@ -31,6 +31,18 @@ public class CaptureZone : MonoBehaviour
 
     private Team Attacker => ownerTeam == Team.Blue ? Team.Red : Team.Blue;
 
+    public bool IsLocked => Time.time < lockedUntil;
+
+    // 점령 감지(OverlapBox)와 같은 기준으로 구역 안에 있는지 확인
+    public bool Contains(Vector3 worldPos)
+    {
+        Vector3 local = Quaternion.Inverse(transform.rotation) * (worldPos - transform.position);
+        Vector3 half = size * 0.5f;
+        return Mathf.Abs(local.x) <= half.x
+            && Mathf.Abs(local.y) <= half.y
+            && Mathf.Abs(local.z) <= half.z;
+    }
+
     void Start()
     {
         nextSimStart = Time.time + simulatedInterval;
