@@ -246,7 +246,7 @@ Transform:
   m_GameObject: {fileID: 234779670}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 11.4, y: -2, z: -1.52}
+  m_LocalPosition: {x: 11.4, y: -3.27, z: -1.52}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -279,10 +279,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 234779670}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b712c4bdea9831a41b96237077ac7966, type: 3}
+  m_Script: {fileID: 11500000, guid: f0dfbed2776144944b56e205765b22dc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  team: 1
+  team: 0
   moveSpeed: 3
   detectRange: 8
   attackRange: 1.5
@@ -437,8 +437,9 @@ GameObject:
   - component: {fileID: 368296147}
   - component: {fileID: 368296146}
   - component: {fileID: 368296145}
+  - component: {fileID: 368296149}
   m_Layer: 7
-  m_Name: enemy
+  m_Name: "\uCF58\uD06C\uB9AC\uD2B8\uB9E8"
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -527,12 +528,30 @@ Transform:
   m_GameObject: {fileID: 368296144}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 6.5, y: -1.4, z: -1.52}
+  m_LocalPosition: {x: 14.98, y: -3.29, z: -1.52}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &368296149
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 368296144}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4cb6f36f3bd6671468b673bff0a2f23a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maxHp: 10000
+  currentHp: 0
+  defense: 0
+  magicResist: 0
+  respawn: 0
+  respawnTime: 20
 --- !u!1 &378692254
 GameObject:
   m_ObjectHideFlags: 0
@@ -796,7 +815,7 @@ MonoBehaviour:
   m_LightCookieSize: {x: 1, y: 1}
   m_LightCookieOffset: {x: 0, y: 0}
   m_SoftShadowQuality: 1
---- !u!1 &630774824
+--- !u!1 &425376063
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -804,54 +823,58 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 630774827}
-  - component: {fileID: 630774828}
+  - component: {fileID: 425376065}
+  - component: {fileID: 425376064}
   m_Layer: 0
-  m_Name: CaptureZone (1)
+  m_Name: CaptureZone (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &630774827
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 630774824}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 13.1, y: -5, z: 2.38}
-  m_LocalScale: {x: 24.51816, y: 43.158, z: 56.292942}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &630774828
+--- !u!114 &425376064
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 630774824}
+  m_GameObject: {fileID: 425376063}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9a7dba98683762844be3afaa3ecc3cde, type: 3}
+  m_Script: {fileID: 11500000, guid: 4dae35168d128234cb1db9c86cf7b23a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  zoneName: "\uC801 \uAD6C\uC5ED"
-  ownerTeam: 1
-  size: {x: 20, y: 4, z: 20}
-  labelRow: 1
+  zoneName: "\uC0C1\uB300 \uAD6C\uC5ED"
+  ownerTeam: 0
+  size: {x: 10, y: 20, z: 30}
+  labelRow: 2
+  startsNeutral: 1
+  flipsOwner: 1
+  awardsPoint: 1
+  gate: {fileID: 949086610}
   captureTime: 10
   decayRate: 1
-  lockTime: 60
+  lockTime: 15
   rewardXp: 100
   captureSound: {fileID: 0}
   simulateAttackers: 0
   simulatedInterval: 40
   simulatedDuration: 15
+--- !u!4 &425376065
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 425376063}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 12.56, y: -4.6, z: 2.38}
+  m_LocalScale: {x: 49.180973, y: 112.71411, z: 171.5471}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -901,6 +924,54 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &870576454
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 870576456}
+  - component: {fileID: 870576455}
+  m_Layer: 0
+  m_Name: matchmanager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &870576455
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 870576454}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b1e15e6366915141a83260749313a15, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  matchTime: 30
+  overtimeTime: 30
+  pointsPerCapture: 1
+  mainMenuScene: MainMenu
+--- !u!4 &870576456
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 870576454}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2.55779, y: -4.19, z: -2.15092}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &949086607
 GameObject:
   m_ObjectHideFlags: 0
@@ -912,7 +983,7 @@ GameObject:
   - component: {fileID: 949086609}
   - component: {fileID: 949086610}
   m_Layer: 0
-  m_Name: CaptureZone
+  m_Name: "\uC911\uC559"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -927,7 +998,7 @@ Transform:
   m_GameObject: {fileID: 949086607}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -7.7, y: -4.6, z: 2.38}
+  m_LocalPosition: {x: 0.05, y: -4.6, z: 2.38}
   m_LocalScale: {x: 49.180973, y: 112.71411, z: 171.5471}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -942,21 +1013,85 @@ MonoBehaviour:
   m_GameObject: {fileID: 949086607}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9a7dba98683762844be3afaa3ecc3cde, type: 3}
+  m_Script: {fileID: 11500000, guid: 4dae35168d128234cb1db9c86cf7b23a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  zoneName: "\uC6B0\uB9AC \uAD6C\uC5ED"
-  ownerTeam: 0
-  size: {x: 20, y: 4, z: 20}
+  zoneName: "\uC911\uC559 \uAD6C\uC5ED"
+  ownerTeam: 1
+  size: {x: 15, y: 20, z: 15}
   labelRow: 0
+  startsNeutral: 1
+  flipsOwner: 1
+  awardsPoint: 0
+  gate: {fileID: 0}
   captureTime: 10
   decayRate: 1
-  lockTime: 60
+  lockTime: 15
   rewardXp: 100
   captureSound: {fileID: 0}
   simulateAttackers: 0
   simulatedInterval: 40
   simulatedDuration: 15
+--- !u!1 &1272772553
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1272772555}
+  - component: {fileID: 1272772554}
+  m_Layer: 0
+  m_Name: CaptureZone (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1272772554
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1272772553}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4dae35168d128234cb1db9c86cf7b23a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  zoneName: "\uC6B0\uB9AC \uAD6C\uC5ED"
+  ownerTeam: 1
+  size: {x: 10, y: 20, z: 30}
+  labelRow: 1
+  startsNeutral: 1
+  flipsOwner: 1
+  awardsPoint: 1
+  gate: {fileID: 949086610}
+  captureTime: 10
+  decayRate: 1
+  lockTime: 15
+  rewardXp: 100
+  captureSound: {fileID: 0}
+  simulateAttackers: 0
+  simulatedInterval: 40
+  simulatedDuration: 15
+--- !u!4 &1272772555
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1272772553}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -12.52, y: -4.5, z: 2.38}
+  m_LocalScale: {x: 49.180973, y: 112.71411, z: 171.5471}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2016562086
 GameObject:
   m_ObjectHideFlags: 0
@@ -997,7 +1132,7 @@ Transform:
   m_GameObject: {fileID: 2016562086}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -4.05, y: -1.12, z: 0.16}
+  m_LocalPosition: {x: -12.9, y: -2.55, z: -5.6}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1015,4 +1150,6 @@ SceneRoots:
   - {fileID: 378692258}
   - {fileID: 2016562088}
   - {fileID: 949086609}
-  - {fileID: 630774827}
+  - {fileID: 1272772555}
+  - {fileID: 425376065}
+  - {fileID: 870576456}

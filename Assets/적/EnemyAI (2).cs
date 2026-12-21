@@ -124,7 +124,7 @@ public class EnemyAI : MonoBehaviour
 
         foreach (CaptureZone z in FindObjectsByType<CaptureZone>(FindObjectsSortMode.None))
         {
-            if (z.ownerTeam == team || z.IsLocked) continue;
+            if (!z.CanBeCapturedBy(team)) continue;
 
             float d = FlatDistance(z.transform.position);
             if (d < bestDist)
